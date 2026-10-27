@@ -1,20 +1,20 @@
 package infloat.holdtosprint.mixin;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ClientPlayerEntity.class)
+@Mixin(LocalPlayer.class)
 public class SprintMixin {
-    @Inject(method = "tickMovement", at = @At("TAIL"))
-    private void onTickMovement(CallbackInfo ci) {
-        ClientPlayerEntity player = (ClientPlayerEntity) (Object) this;
-        MinecraftClient client = MinecraftClient.getInstance();
+    @Inject(method = "aiStep", at = @At("TAIL"))
+    private void onAiStep(CallbackInfo ci) {
+        LocalPlayer player = (LocalPlayer) (Object) this;
+        Minecraft client = Minecraft.getInstance();
 
-        if (!client.options.sprintKey.isPressed()) {
+        if (!client.options.keySprint.isDown()) {
             player.setSprinting(false);
         }
     }
